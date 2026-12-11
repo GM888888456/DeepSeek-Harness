@@ -116,7 +116,7 @@ private struct GuideCard: View {
                 .font(.subheadline.bold())
                 .foregroundStyle(.white)
                 .frame(width: 26, height: 26)
-                .background(Circle().fill(Color.accentColor))
+                .background { Circle().fill(Color.accentColor) }
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: title)
@@ -130,7 +130,7 @@ private struct GuideCard: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(UIColor.secondarySystemGroupedBackground),
-                    in RoundedRectangle(cornerRadius: 12))
+                    in: RoundedRectangle(cornerRadius: 12))
     }
 }
 
@@ -149,7 +149,7 @@ private struct TipCard: View {
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(UIColor.secondarySystemGroupedBackground),
-                    in RoundedRectangle(cornerRadius: 12))
+                    in: RoundedRectangle(cornerRadius: 12))
     }
 }
 
@@ -179,6 +179,6 @@ private struct FAQItem: View {
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(UIColor.secondarySystemGroupedBackground),
-                    in RoundedRectangle(cornerRadius: 12))
+                    in: RoundedRectangle(cornerRadius: 12))
     }
 }

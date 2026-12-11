@@ -82,7 +82,7 @@ struct HarnessWebViewContainer: View {
         }
         .padding(24)
         .frame(maxWidth: 320)
-        .background(.regularMaterial, in RoundedRectangle(cornerRadius: 16))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
         .padding()
     }
 }
