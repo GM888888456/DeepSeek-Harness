@@ -28,7 +28,7 @@ struct HarnessWebView: UIViewRepresentable {
         configuration.websiteDataStore = WKWebsiteDataStore(forIdentifier: connectionID)
         configuration.defaultWebpagePreferences.allowsContentJavaScript = true
         configuration.userContentController.add(context.coordinator, name: "harnessTheme")
-        configuration.userContentController.add(
+        configuration.userContentController.addUserScript(
             WKUserScript(source: Self.bridgeScript,
                          injectionTime: .atDocumentStart,
                          forMainFrameOnly: false))

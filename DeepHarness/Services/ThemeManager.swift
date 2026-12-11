@@ -35,7 +35,10 @@ final class ThemeManager: ObservableObject {
     }
 
     /// Unique handle returned by `register`, used to unregister later.
-    final class BridgeToken {}
+    final class BridgeToken: Hashable {
+        static func == (lhs: BridgeToken, rhs: BridgeToken) -> Bool { lhs === rhs }
+        func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
+    }
 
     private var handlers: [BridgeToken: (String) -> Void] = [:]
 

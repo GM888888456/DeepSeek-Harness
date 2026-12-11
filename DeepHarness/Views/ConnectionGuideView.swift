@@ -59,16 +59,16 @@ struct ConnectionGuideView: View {
         VStack(alignment: .leading, spacing: 12) {
             GuideCard(number: 1,
                       title: String(localized: "guide.wifi.s1.title"),
-                      body: String(localized: "guide.wifi.s1.body"))
+                      detail: String(localized: "guide.wifi.s1.body"))
             GuideCard(number: 2,
                       title: String(localized: "guide.wifi.s2.title"),
-                      body: String(localized: "guide.wifi.s2.body"))
+                      detail: String(localized: "guide.wifi.s2.body"))
             GuideCard(number: 3,
                       title: String(localized: "guide.wifi.s3.title"),
-                      body: String(localized: "guide.wifi.s3.body"))
+                      detail: String(localized: "guide.wifi.s3.body"))
             GuideCard(number: 4,
                       title: String(localized: "guide.wifi.s4.title"),
-                      body: String(localized: "guide.wifi.s4.body"))
+                      detail: String(localized: "guide.wifi.s4.body"))
 
             TipCard(text: String(localized: "guide.wifi.tip"))
 
@@ -86,13 +86,13 @@ struct ConnectionGuideView: View {
         VStack(alignment: .leading, spacing: 12) {
             GuideCard(number: 1,
                       title: String(localized: "guide.tailscale.s1.title"),
-                      body: String(localized: "guide.tailscale.s1.body"))
+                      detail: String(localized: "guide.tailscale.s1.body"))
             GuideCard(number: 2,
                       title: String(localized: "guide.tailscale.s2.title"),
-                      body: String(localized: "guide.tailscale.s2.body"))
+                      detail: String(localized: "guide.tailscale.s2.body"))
             GuideCard(number: 3,
                       title: String(localized: "guide.tailscale.s3.title"),
-                      body: String(localized: "guide.tailscale.s3.body"))
+                      detail: String(localized: "guide.tailscale.s3.body"))
 
             TipCard(text: String(localized: "guide.tailscale.tip"))
 
@@ -108,7 +108,7 @@ struct ConnectionGuideView: View {
 private struct GuideCard: View {
     let number: Int
     let title: String
-    let body: String
+    let detail: String
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -121,7 +121,7 @@ private struct GuideCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: title)
                     .font(.body.weight(.semibold))
-                Text(verbatim: body)
+                Text(verbatim: detail)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
