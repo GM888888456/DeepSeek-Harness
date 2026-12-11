@@ -1,0 +1,64 @@
+name: Build IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ipa:
+    name: Build unsigned IPA
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build (Release, device, unsigned)
+        run: |
+          xcodebuild \
+            -project DeepHarness.xcodeproj \
+            -scheme DeepHarness \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_IDENTITY="" \
+            build
+
+      - name: Package .ipa
+        run: |
+          APP="$(find build -type d -name 'DeepHarness.app' -path '*Release-iphoneos*' | head -1)"
+          echo "Found app: $APP"
+          test -n "$APP"
+          rm -rf Payload DeepHarness.ipa
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qr DeepHarness.ipa Payload
+          ls -la DeepHarness.ipa
+
+      - name: Upload .ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DeepHarness-unsigned-ipa
+          path: DeepHarness.ipa
+          if-no-files-found: error
+
+      - name: Publish GitHub Release (public download link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ipa-build-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" DeepHarness.ipa \
+            --target "${GITHUB_SHA}" \
+            --title "DeepHarness.ipa · build ${GITHUB_RUN_NUMBER}" \
+            --notes "Unsigned device build of the DeepHarness replica (commit ${GITHUB_SHA}). Sideload with Sideloadly/AltStore/esign, or re-sign with your own development team."
