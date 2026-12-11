@@ -11,6 +11,7 @@
 "connection.url.placeholder" = "Paste the full startup link with token";
 "connection.editor.section.info" = "Connection";
 "connection.editor.section.info.footer" = "The address and remark are stored in the system keychain on this device.";
+"connection.editor.section.test" = "Connection Test";
 "connection.test" = "Test connection";
 "connection.test.invalid" = "The link is invalid. Check the address.";
 "connection.test.unknown" = "Unknown";

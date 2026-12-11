@@ -11,6 +11,7 @@
 "connection.url.placeholder" = "Cole o link de início completo com token";
 "connection.editor.section.info" = "Conexão";
 "connection.editor.section.info.footer" = "O endereço e a nota ficam no chaveiro deste dispositivo.";
+"connection.editor.section.test" = "Teste de conexão";
 "connection.test" = "Testar conexão";
 "connection.test.invalid" = "O link é inválido. Verifique o endereço.";
 "connection.test.unknown" = "Desconhecido";

@@ -11,6 +11,7 @@
 "connection.url.placeholder" = "貼上含權杖的完整啟動連結";
 "connection.editor.section.info" = "連線";
 "connection.editor.section.info.footer" = "連線地址與備註儲存於本機的钥匙串中。";
+"connection.editor.section.test" = "連線測試";
 "connection.test" = "測試連線";
 "connection.test.invalid" = "連結無效，請檢查地址。";
 "connection.test.unknown" = "未知";

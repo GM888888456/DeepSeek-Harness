@@ -11,6 +11,7 @@
 "connection.url.placeholder" = "Collez le lien de démarrage complet avec jeton";
 "connection.editor.section.info" = "Connexion";
 "connection.editor.section.info.footer" = "L'adresse et le nom sont stockés dans le trousseau de cet appareil.";
+"connection.editor.section.test" = "Test de connexion";
 "connection.test" = "Tester la connexion";
 "connection.test.invalid" = "Le lien est invalide. Vérifiez l'adresse.";
 "connection.test.unknown" = "Inconnu";

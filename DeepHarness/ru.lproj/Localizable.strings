@@ -11,6 +11,7 @@
 "connection.url.placeholder" = "Вставьте полную ссылку запуска с токеном";
 "connection.editor.section.info" = "Подключение";
 "connection.editor.section.info.footer" = "Адрес и заметка хранятся в связке ключей этого устройства.";
+"connection.editor.section.test" = "Проверка подключения";
 "connection.test" = "Проверить подключение";
 "connection.test.invalid" = "Ссылка недействительна. Проверьте адрес.";
 "connection.test.unknown" = "Неизвестно";

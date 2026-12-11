@@ -11,6 +11,7 @@
 "connection.url.placeholder" = "토큰이 포함된 전체 시작 링크를 붙여넣기";
 "connection.editor.section.info" = "연결";
 "connection.editor.section.info.footer" = "주소와 메모는 이 기기의 키체인에 저장됩니다.";
+"connection.editor.section.test" = "연결 테스트";
 "connection.test" = "연결 테스트";
 "connection.test.invalid" = "링크가 잘못되었습니다. 주소를 확인하세요.";
 "connection.test.unknown" = "알 수 없음";

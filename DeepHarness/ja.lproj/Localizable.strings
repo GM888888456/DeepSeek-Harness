@@ -11,6 +11,7 @@
 "connection.url.placeholder" = "トークン付きの完全な起動リンクを貼り付け";
 "connection.editor.section.info" = "接続";
 "connection.editor.section.info.footer" = "接続アドレスと備考はこのデバイスのキーチェーンに保存されます。";
+"connection.editor.section.test" = "接続テスト";
 "connection.test" = "接続をテスト";
 "connection.test.invalid" = "リンクが無効です。アドレスを確認してください。";
 "connection.test.unknown" = "不明";

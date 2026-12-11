@@ -11,6 +11,7 @@
 "connection.url.placeholder" = "Vollständigen Startlink mit Token einfügen";
 "connection.editor.section.info" = "Verbindung";
 "connection.editor.section.info.footer" = "Adresse und Notiz werden in der Schlüsselbundverwaltung dieses Geräts gespeichert.";
+"connection.editor.section.test" = "Verbindungstest";
 "connection.test" = "Verbindung testen";
 "connection.test.invalid" = "Der Link ist ungültig. Prüfen Sie die Adresse.";
 "connection.test.unknown" = "Unbekannt";
