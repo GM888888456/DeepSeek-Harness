@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Build DeepHarness.ipa on macOS.
+# Build DeepSeek-Harness.ipa on macOS.
 #
 # Requirements:
 #   - Xcode (with the iOS SDK)
@@ -43,14 +43,14 @@ if [ -z "$APP" ]; then
 fi
 echo "==> Found app: $APP"
 
-echo "==> Packaging DeepHarness.ipa"
-rm -rf Payload DeepHarness.ipa
+echo "==> Packaging DeepSeek-Harness.ipa"
+rm -rf Payload DeepSeek-Harness.ipa
 mkdir -p Payload
 cp -R "$APP" Payload/
-zip -qr DeepHarness.ipa Payload
+zip -qr DeepSeek-Harness.ipa Payload
 
 echo
-echo "Done: $(pwd)/DeepHarness.ipa"
+echo "Done: $(pwd)/DeepSeek-Harness.ipa"
 if [ -z "${TEAM:-}" ]; then
   echo "This IPA is unsigned. Sideload it with Sideloadly/AltStore/esign,"
   echo "or re-run with TEAM=<your team id> to produce a signed IPA."

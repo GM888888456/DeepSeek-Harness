@@ -1,4 +1,4 @@
-# DeepHarness — 复刻版 (Faithful Replica)
+# DeepSeek Harness — 复刻版 (Faithful Replica)
 
 一个与 App Store 上的 **DeepHarness**（`online.xkit.harness`，v0.2.0）功能一致的 iOS 客户端：
 用手机全屏连接你自己电脑上运行的 DeepSeek Harness。代码、文件、会话都留在你自己的电脑上，
@@ -75,14 +75,14 @@ open DeepHarness.xcodeproj
 
 ### 方式 B · 本地脚本（macOS，一条命令）
 ```bash
-./build_ipa.sh                    # 产出未签名 DeepHarness.ipa
+./build_ipa.sh                    # 产出未签名 DeepSeek-Harness.ipa
 TEAM=你的TeamID ./build_ipa.sh    # 用你的开发者团队签名
 ```
 未签名的 `.ipa` 可用 **Sideloadly / AltStore / esign / CtrlFaderTool** 侧载，或再签名后安装。
 
 ### 方式 C · GitHub Actions（无需本地 Mac）
 把本目录推到 GitHub，动作 **Build IPA** 会在 `macos-latest` 上自动构建并把
-`DeepHarness.ipa` 作为 Artifacts 上传（在 Actions 运行页下载）。也可手动 **Run workflow**。
+`DeepSeek-Harness.ipa` 作为 Artifacts 上传（在 Actions 运行页下载）。也可手动 **Run workflow**。
 
 ---
 
