@@ -31,7 +31,7 @@ struct HarnessWebView: UIViewRepresentable {
         configuration.userContentController.addUserScript(
             WKUserScript(source: Self.bridgeScript,
                          injectionTime: .atDocumentStart,
-                         forMainFrameOnly: false))
+                         forMainFrameOnly: true))
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = context.coordinator
@@ -56,6 +56,9 @@ struct HarnessWebView: UIViewRepresentable {
     }
 
     func updateUIView(_ uiView: WKWebView, context: Context) {
+        // `updateUIView` runs on every SwiftUI invalidation of this view, so the
+        // push itself is value-guarded in the coordinator: only a genuine
+        // appearance change reaches the page.
         context.coordinator.pushTheme(theme.appearance.bridgeValue)
     }
 
@@ -71,6 +74,13 @@ struct HarnessWebView: UIViewRepresentable {
         weak var webView: WKWebView?
         var loadedURL: String?
         var themeToken: ThemeManager.BridgeToken?
+        /// Last value actually handed to the page. Re-pushing the same value
+        /// would make the page echo it straight back, so it is suppressed.
+        private var lastPushedTheme: String?
+        /// False until the page has finished its first load. The bridge script
+        /// only exists in the page from then on, so an earlier push would be a
+        /// no-op that also starts the WebContent process for nothing.
+        private var pageReady = false
 
         init(model: HarnessWebModel, connectionID: UUID) {
             self.model = model
@@ -92,7 +102,9 @@ struct HarnessWebView: UIViewRepresentable {
         // MARK: Theme bridge (native -> web)
 
         func pushTheme(_ value: String) {
-            guard let webView else { return }
+            guard pageReady, let webView else { return }
+            guard value != lastPushedTheme else { return }
+            lastPushedTheme = value
             let js = "window.__dshApplyTheme && window.__dshApplyTheme(\"\(value)\");"
             webView.evaluateJavaScript(js, completionHandler: nil)
         }
@@ -113,6 +125,12 @@ struct HarnessWebView: UIViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            // The injected bridge script is live from here on. Marking the page
+            // ready here means the `isLoading` change below makes SwiftUI
+            // re-evaluate this view, and that `updateUIView` pass performs the
+            // one copy of the current appearance the page still needs. (This is
+            // also the first time `pushTheme` is allowed to reach the page.)
+            pageReady = true
             Task { @MainActor in model.isLoading = false }
         }
 
@@ -164,9 +182,18 @@ struct HarnessWebView: UIViewRepresentable {
       window.__dshApplyTheme = function (theme) {
         try {
           var root = document.documentElement;
+          var scheme = (theme === 'system') ? '' : theme;
+          // WebKit enqueues the MutationObserver record *before* it compares the
+          // old and new attribute value, so re-writing an unchanged value still
+          // fires the observer below. Bail out first or the bridge feeds itself.
+          if (root.getAttribute('data-theme') === theme &&
+              root.getAttribute('data-color-scheme') === theme &&
+              (root.style.colorScheme || '') === scheme) {
+            return;
+          }
           root.setAttribute('data-theme', theme);
           root.setAttribute('data-color-scheme', theme);
-          root.style.colorScheme = (theme === 'system') ? '' : theme;
+          if ((root.style.colorScheme || '') !== scheme) { root.style.colorScheme = scheme; }
           window.dispatchEvent(new CustomEvent('dsh-theme-change', { detail: { theme: theme } }));
           post(theme);
         } catch (e) {}
@@ -190,8 +217,12 @@ struct HarnessWebView: UIViewRepresentable {
                  || document.documentElement.getAttribute('data-color-scheme');
             if (t) post(t);
           });
+          // Only the two attributes the bridge itself owns are watched. Adding
+          // 'class' and 'style' made every write of our own — including the
+          // `root.style.colorScheme` assignment above — re-trigger this
+          // observer, which is what kept the JS half of the loop alive.
           observer.observe(document.documentElement, {
-            attributes: true, attributeFilter: ['data-theme', 'data-color-scheme', 'class', 'style']
+            attributes: true, attributeFilter: ['data-theme', 'data-color-scheme']
           });
         } catch (e) {}
         reportInitial();

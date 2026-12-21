@@ -72,7 +72,14 @@ final class ThemeManager: ObservableObject {
 
     /// Called from the WKScriptMessageHandler when the Harness page reports its
     /// own theme, so the native UI can follow the desktop (web -> native).
+    ///
+    /// The echo of a value we just pushed is ignored. `@Published` publishes in
+    /// `willSet`, *before* the `didSet` equality guard above can run, so
+    /// assigning the same value still emits `objectWillChange` — SwiftUI then
+    /// re-evaluates `HarnessWebView`, `updateUIView` pushes again, and the
+    /// native half of the bridge closes a self-sustaining loop.
     func applyRemoteAppearance(_ value: String) {
+        guard value != appearance.bridgeValue else { return }
         switch value {
         case "light": appearance = .light
         case "dark": appearance = .dark
